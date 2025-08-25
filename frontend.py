@@ -97,29 +97,3 @@ if prompt := st.chat_input("Escribe tu mensaje aquí..."):
                     st.session_state.messages.append({"role": "assistant", "content": response})
                 else:
                     st.error(f"Error: {response}")
-
-# Sidebar con información
-with st.sidebar:
-    st.header("ℹ️ Información")
-    st.markdown("""
-    **Cómo usar:**
-    1. Escribe tu mensaje en el chat
-    2. Presiona Enter o haz clic en enviar
-    3. Espera la respuesta del modelo
-    
-    **Configuración:**
-    - Backend: FastAPI + LangChain
-    - Modelos: HuggingFace (DialoGPT, FLAN-T5, etc.)
-    - Puerto: 8000
-    """)
-    
-    if st.button("🔄 Verificar Backend"):
-        backend_ok, backend_message = check_backend_status()
-        if backend_ok:
-            st.success(backend_message)
-        else:
-            st.error(backend_message)
-    
-    if st.button("🗑️ Limpiar Chat"):
-        st.session_state.messages = []
-        st.rerun()
