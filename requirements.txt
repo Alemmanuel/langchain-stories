@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+langchain
+langchain-core
+langchain-huggingface
+langchain-openai
+langserve
+streamlit
+requests
+python-dotenv
